@@ -1,0 +1,11 @@
+:root {
+    --navy: #0B2545;
+    --red: #C41E3A;
+    --white: #FFFFFF;
+    --off-white: #F8FAFC;
+    --text: #1E293B;
+}
+body { font-family: system-ui, sans-serif; background: var(--off-white); color: var(--text); }
+header { background: var(--navy); color: white; }
+.btn { background: var(--red); color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; }
+.lang a { background: #C41E3A; color: white; padding: 8px 10px; clip-path: polygon(50% 0%, 100% 35%, 100% 100%, 0 100%, 0 35%); display: inline-block; margin-left: 6px; text-decoration: none; font-size: 0.75rem; }
