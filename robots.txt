@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://propertiesguidebg.github.io/sofia-property-guide/sitemap.xml
