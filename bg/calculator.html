@@ -1,5 +1,100 @@
 <!DOCTYPE html>
 <html lang="bg">
-<head><meta charset="UTF-8"><title>Калкулатор DKK / EUR</title><link rel="stylesheet" href="../style.css"></head>
-<body><header><div class="container"><div class="logo"><a href="index.html">Mila Tod</a></div></div></header>
-<div class="content"><div class="container"><h1>Калкулатор DKK ↔ EUR</h1><p>Превалутиране между датска крона и евро.</p></div></div></body></html>
+<head>
+ <meta charset="UTF-8">
+ <title>Калкулатор DKK / EUR за имоти в България</title>
+ <link rel="stylesheet" href="../style.css">
+ <style>
+ .article { border: 2px solid #D4AF37; border-radius: 10px; padding: 1.5rem; margin: 1.5rem 0; background: white; }
+ .calculator { background: white; border-radius: 12px; padding: 2rem; max-width: 480px; margin: 2rem auto; border: 2px solid #D4AF37; }
+ .calc-row { margin-bottom: 1.2rem; }
+ .calc-row label { display: block; font-weight: 600; margin-bottom: 0.4rem; color: #0B2545; }
+ .calc-row input, .calc-row select { width: 100%; padding: 0.75rem; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 1rem; }
+ .result { background: #F1F5F9; padding: 1rem; border-radius: 8px; text-align: center; font-size: 1.4rem; font-weight: 700; color: #0B2545; margin-top: 1rem; }
+ .rate-info { text-align: center; font-size: 0.85rem; color: #475569; margin-top: 1rem; }
+ </style>
+</head>
+<body>
+ <header>
+ <div class="container">
+ <div class="logo"><a href="index.html">Mila Tod</a></div>
+ <nav>
+ <a href="index.html">Начало</a>
+ <a href="sofia.html">София за инвеститори</a>
+ <a href="calculator.html">Калкулатор</a>
+ <a href="charts.html">Статистика</a>
+ <a href="contact.html">Контакт</a>
+ </nav>
+ <div class="lang">
+ <a href="../en/calculator.html">EN</a>
+ <a href="../bg/calculator.html">BG</a>
+ <a href="../da/calculator.html">DA</a>
+ </div>
+ </div>
+ </header>
+
+ <div class="content">
+ <div class="container">
+ <div class="article">
+ <h1>Калкулатор DKK / EUR</h1>
+ <p>Бързо превалутиране между датска крона и евро. Полезно при покупка на имот в България.</p>
+
+ <div class="calculator">
+ <h2>Превалутиране</h2>
+ <div class="calc-row">
+ <label for="amount">Сума</label>
+ <input type="number" id="amount" value="100000" min="0" step="any">
+ </div>
+ <div class="calc-row">
+ <label for="from">От</label>
+ <select id="from">
+ <option value="DKK">DKK (датска крона)</option>
+ <option value="EUR">EUR (евро)</option>
+ </select>
+ </div>
+ <div class="calc-row">
+ <label for="to">Към</label>
+ <select id="to">
+ <option value="EUR">EUR (евро)</option>
+ <option value="DKK">DKK (датска крона)</option>
+ </select>
+ </div>
+ <button onclick="convert()" class="btn" style="width:100%;">Изчисли</button>
+ <div class="result" id="result">0 EUR</div>
+ <div class="rate-info">Курс: 1 EUR ≈ 7.46 DKK (фиксиран курс)</div>
+ </div>
+
+ <h2>Защо е полезно</h2>
+ <p>Датските инвеститори често смятат в крони. Този калкулатор ти дава бърза представа каква е цената на имота в евро и обратно.</p>
+
+ <div class="download-box">
+ <h3>Искаш точна сметка за конкретна сделка?</h3>
+ <p>Обади се или пиши. Ще ти помогна с числата и процеса.</p>
+ <a href="tel:00359877822884" class="btn">Обади се: 00359877822884</a>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <footer>
+ <div class="container">
+ <p>© Ръководство за имоти в България. Фокус само върху продажби.</p>
+ </div>
+ </footer>
+
+ <script>
+ function convert() {
+ const amount = parseFloat(document.getElementById('amount').value) || 0;
+ const from = document.getElementById('from').value;
+ const to = document.getElementById('to').value;
+ const rate = 7.46;
+ let result = 0;
+ if (from === to) result = amount;
+ else if (from === 'DKK' && to === 'EUR') result = amount / rate;
+ else if (from === 'EUR' && to === 'DKK') result = amount * rate;
+ document.getElementById('result').textContent = result.toLocaleString('bg-BG', {maximumFractionDigits: 2}) + ' ' + to;
+ }
+ convert();
+ </script>
+</body>
+</html>
